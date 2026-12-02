@@ -1,0 +1,382 @@
+{
+  "timezone": "Asia/Seoul",
+  "events": [
+    {
+      "date": "2026-11-29",
+      "time": "09:05",
+      "type": "혈당",
+      "value": 397,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-29",
+      "time": "14:10",
+      "type": "혈당",
+      "value": 312,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-29",
+      "time": "18:03",
+      "type": "혈당",
+      "value": 347,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-29",
+      "time": "21:51",
+      "type": "혈당",
+      "value": 289,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "01:45",
+      "type": "혈당",
+      "value": 197,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "05:53",
+      "type": "혈당",
+      "value": 322,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "17:45",
+      "type": "혈당",
+      "value": 179,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "19:53",
+      "type": "혈당",
+      "value": 311,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "22:52",
+      "type": "혈당",
+      "value": 414,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01:50",
+      "type": "혈당",
+      "value": 421,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "05:51",
+      "type": "혈당",
+      "value": 387,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "17:08",
+      "type": "혈당",
+      "value": 243,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:03",
+      "type": "혈당",
+      "value": 213,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "22:01",
+      "type": "혈당",
+      "value": 79,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "22:22",
+      "type": "혈당",
+      "value": 94,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "23:00",
+      "type": "혈당",
+      "value": 96,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "23:58",
+      "type": "혈당",
+      "value": 77,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "00:31",
+      "type": "혈당",
+      "value": 91,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "01:53",
+      "type": "혈당",
+      "value": 87,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "03:54",
+      "type": "혈당",
+      "value": 121,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "05:59",
+      "type": "혈당",
+      "value": 204,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "16:03",
+      "type": "혈당",
+      "value": 316,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "17:55",
+      "type": "혈당",
+      "value": 329,
+      "unit": "mg/dL"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "05:54",
+      "type": "케톤",
+      "value": 0.9,
+      "unit": "mmol/L",
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "time": "17:51",
+      "type": "케톤",
+      "value": 0.5,
+      "unit": "mmol/L",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "time": "05:52",
+      "type": "케톤",
+      "value": 0.9,
+      "unit": "mmol/L",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:08",
+      "type": "케톤",
+      "value": 0.6,
+      "unit": "mmol/L",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "time": "16:03",
+      "type": "케톤",
+      "value": 0.6,
+      "unit": "mmol/L",
+      "note": ""
+    },
+    {
+      "date": "2026-11-29",
+      "time": "18:10",
+      "type": "인슐린",
+      "value": 2,
+      "unit": "U",
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "time": "06:01",
+      "type": "인슐린",
+      "value": 2,
+      "unit": "U",
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "time": "18:00",
+      "type": "미투약",
+      "value": 0,
+      "unit": "U",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "time": "06:00",
+      "type": "인슐린",
+      "value": null,
+      "unit": "U",
+      "note": "약 1.8~1.9U, 시각 추정"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:00",
+      "type": "미투약",
+      "value": 0,
+      "unit": "U",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "time": "06:00",
+      "type": "미투약",
+      "value": 0,
+      "unit": "U",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "time": "18:02",
+      "type": "인슐린",
+      "value": 1.5,
+      "unit": "U",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "체중",
+      "value": 10.2,
+      "unit": "kg",
+      "note": "저녁"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "호흡수",
+      "value": 22,
+      "unit": "회/분",
+      "note": "오후 안정 시"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "식사",
+      "value": 34.3,
+      "unit": "kcal",
+      "note": "아침 보레알 196g 캔 1/6"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "식사",
+      "value": null,
+      "unit": "kcal",
+      "note": "저녁 보레알 49~65.3g, 51.5~68.6kcal"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "식사",
+      "value": null,
+      "unit": "g",
+      "note": "외출 중 건식 약 20g"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "10:00",
+      "type": "급식",
+      "value": null,
+      "unit": null,
+      "note": "습식 제공, 섭취 미확인"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "14:00",
+      "type": "급식",
+      "value": null,
+      "unit": null,
+      "note": "습식 제공, 섭취 미확인"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "19:00",
+      "type": "음수",
+      "value": null,
+      "unit": null,
+      "note": "한 자리에서 오래 마심, 시각 대략"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "CGM",
+      "value": null,
+      "unit": null,
+      "note": "저녁 부착"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "행동",
+      "value": null,
+      "unit": null,
+      "note": "앞발 그루밍, 적극적 음식 요구 및 자발 섭식, 아침 마사지 테이블 방문"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "20:00",
+      "type": "행동",
+      "value": null,
+      "unit": null,
+      "note": "골골 및 손가락 빨기, 시각 대략"
+    },
+    {
+      "date": "2026-12-02",
+      "time": null,
+      "type": "행동",
+      "value": null,
+      "unit": null,
+      "note": "진단 전 음수 증가와 비슷한 시기에 엉덩이 닦아달라는 행동 사라짐"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "00:00",
+      "type": "식사",
+      "value": null,
+      "unit": null,
+      "note": "습식+츄르 20~30g, 템테이션 6개, 시각 대략"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:42",
+      "type": "식사",
+      "value": 32.5,
+      "unit": "kcal",
+      "note": "습식 1/6캔"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "22:05",
+      "type": "식사",
+      "value": null,
+      "unit": null,
+      "note": "22:01 직후 습식+츄르 40~50g, 시각 추정"
+    }
+  ]
+}
