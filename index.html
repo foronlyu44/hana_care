@@ -186,7 +186,7 @@ function buildChartExport(kind){
     mapX=x=>x<=48?x:x>=698?x+plotW-650:48+(x-48)*plotW/650;
   }
   const axisW=cgm?44:0,width=Math.ceil(graphW+axisW+pad*2),height=Math.ceil(top+oldH+pad);
-  const out=exportElement('svg',{xmlns:exportNS,width,height,viewBox:'0 0 '+width+' '+height,'font-family':'Arial, Apple SD Gothic Neo, sans-serif'});
+  const out=exportElement('svg',{width,height,viewBox:'0 0 '+width+' '+height,'font-family':'Arial, Apple SD Gothic Neo, sans-serif'});
   out.appendChild(exportElement('rect',{width,height,fill:'#ffffff'}));
   const title=cgm?'HANA CARE · CGM 연속혈당 기록':'HANA CARE · 혈당 · 케톤 · 투약 · 식사';
   const range=cgm?($('cgmDate').value||'전체 기록'):'전체 기록';
@@ -205,7 +205,7 @@ function buildChartExport(kind){
   }
   const g=exportElement('g',{transform:'translate('+(pad+axisW)+' '+top+')'});
   copyExportPlot(source,g,mapX,cgm);out.appendChild(g);
-  return {svg:out,width,height,filename:'HANA-CARE-'+(cgm?'CGM-'+($('cgmDate').value||'all'):'health-all')+'-'+new Date().toISOString().slice(0,10)+'.png'};
+  return {svg:out,width,height,filename:'HANA-CARE-'+(cgm?'CGM-'+($('cgmDate').value||'all'):'health-all')+'-'+new Date(Date.now()+32400000).toISOString().slice(0,10)+'.png'};
 }
 function resetChartExport(){
   chartExportGeneration++;
