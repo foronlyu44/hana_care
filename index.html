@@ -35,7 +35,7 @@ const h=cgmExpanded?290:Math.max(210,Math.min(330,Math.round($('chart').querySel
 const viewport=Math.max(1,Math.floor(plot.clientWidth));
 const graphSignature=JSON.stringify([sel.value,cgmExpanded,viewport,h,rows.map(e=>[e.id,e.date,e.time,e.type,e.value,e.note])]);
 if(graphSignature===cgmGraphSignature&&plot.querySelector('svg'))return;
-const lo=stamp(rows[0]),hi=Math.max(lo+60000,stamp(rows[rows.length-1])),max=Math.max(400,Math.ceil(Math.max(...rows.map(e=>Number(e.value)))/100)*100),w=cgmExpanded?viewport*2:viewport,pad=Math.min(26,Math.max(10,w*.06)),usable=Math.max(1,w-2*pad),top=30,bottom=h-40,xTime=t=>pad+(t-lo)/(hi-lo)*usable,x=e=>xTime(stamp(e)),y=v=>bottom-(bottom-top)*Number(v)/max;
+const lo=stamp(rows[0]),hi=Math.max(lo+60000,stamp(rows[rows.length-1])),max=Math.max(400,Math.ceil(Math.max(...rows.map(e=>Number(e.value)))/100)*100),hourPx=24,span=(hi-lo)/3600000*hourPx,pad=26,w=cgmExpanded?Math.max(viewport,Math.ceil(span+2*pad)):viewport,usable=cgmExpanded?span:Math.max(1,w-2*pad),top=30,bottom=h-40,xTime=t=>pad+(t-lo)/(hi-lo)*usable,x=e=>xTime(stamp(e)),y=v=>bottom-(bottom-top)*Number(v)/max;
 let points=[];let svg='<svg width="'+w+'" height="'+h+'" style="width:'+w+'px;min-width:'+(cgmExpanded?w:0)+'px;height:'+h+'px" viewBox="0 0 '+w+' '+h+'" role="group" aria-label="CGM 및 채혈 혈당 그래프. 점을 선택하여 상세 기록 보기">';
 let axis='<svg viewBox="0 0 44 '+h+'" width="44" height="'+h+'"><text x="40" y="14" text-anchor="end" font-size="10" fill="#687b70">mg/dL</text>';
 for(let i=0;i<=4;i++){const v=max*i/4;svg+='<line x1="0" x2="'+w+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#dce5dc"/>';axis+='<text x="40" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#687b70">'+Math.round(v)+'</text>'}
@@ -51,7 +51,7 @@ plot.scrollLeft=cgmExpanded?((dateChanged||atEnd)?Math.max(0,plot.scrollWidth-pl
 bindChartPoints(points,'cgmPlot','cgmTip','cgmWrap');
 }
 $('cgmDate').onchange=renderCGM;
-$('cgmDetailToggle').onclick=()=>{cgmExpanded=!cgmExpanded;$('cgmWrap').classList.toggle('cgm-expanded',cgmExpanded);$('cgmDetailToggle').textContent=cgmExpanded?'전체 보기':'확대 보기';$('cgmDetailToggle').setAttribute('aria-pressed',String(cgmExpanded));$('cgmViewHint').textContent=cgmExpanded?'최대 화면 2배 확대 · 좌우로 밀어 보기':'전체 흐름을 한 화면에서 보기';$('cgmStart').hidden=!cgmExpanded;$('cgmLatest').hidden=!cgmExpanded;cgmGraphSignature=null;renderCGM();if(cgmExpanded){const p=$('cgmPlot');p.scrollLeft=Math.max(0,p.scrollWidth-p.clientWidth)}};
+$('cgmDetailToggle').onclick=()=>{cgmExpanded=!cgmExpanded;$('cgmWrap').classList.toggle('cgm-expanded',cgmExpanded);$('cgmDetailToggle').textContent=cgmExpanded?'전체 보기':'확대 보기';$('cgmDetailToggle').setAttribute('aria-pressed',String(cgmExpanded));$('cgmViewHint').textContent=cgmExpanded?'1시간당 24px 고정 · 좌우로 밀어 보기':'전체 흐름을 한 화면에서 보기';$('cgmStart').hidden=!cgmExpanded;$('cgmLatest').hidden=!cgmExpanded;cgmGraphSignature=null;renderCGM();if(cgmExpanded){const p=$('cgmPlot');p.scrollLeft=Math.max(0,p.scrollWidth-p.clientWidth)}};
 let cgmResizeTimer;window.addEventListener('resize',()=>{clearTimeout(cgmResizeTimer);cgmResizeTimer=setTimeout(()=>{if($('cgmPlot').clientWidth)renderCGM()},120)});
 $('cgmStart').onclick=()=>{$('cgmPlot').scrollTo({left:0,behavior:'smooth'})};
 $('cgmLatest').onclick=()=>{const p=$('cgmPlot');p.scrollTo({left:Math.max(0,p.scrollWidth-p.clientWidth),behavior:'smooth'})};
