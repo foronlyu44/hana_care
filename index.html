@@ -21,7 +21,7 @@ const c=all.filter(e=>e.type==='CGM'), last=c[c.length-1], sel=$('cgmDate'), old
 sel.innerHTML='<option value="">전체</option>'+[...new Set(c.map(e=>e.date))].reverse().map(d=>'<option>'+esc(d)+'</option>').join('');sel.value=old;
 const cg=c.filter(e=>!sel.value||e.date===sel.value), first=cg[0], end=cg[cg.length-1];
 const rows=first?all.filter(e=>stamp(e)>=stamp(first)&&stamp(e)<=stamp(end)&&(!sel.value||e.date===sel.value)):[], blood=rows.filter(e=>e.type==='혈당');
-const separateCGM=e=>e&&e.date==='2026-12-08'&&e.time>='18:00';
+const separateCGM=e=>!!(e&&((e.date==='2026-12-08'&&e.time>='18:00')||(e.date==='2026-12-09'&&e.time==='00:10')||e.extra?.comparisonGroup==='20261208-evening-anomaly'));
 const nearest=(b,offset,tol)=>cg.filter(e=>separateCGM(e)===separateCGM(b)&&Math.abs(stamp(e)-stamp(b)-offset*60000)<=tol*60000).sort((a,z)=>Math.abs(stamp(a)-stamp(b)-offset*60000)-Math.abs(stamp(z)-stamp(b)-offset*60000))[0];
 const pairs=blood.map(b=>({b,a:nearest(b,0,1),z:nearest(b,15,2)})).filter(p=>p.a||p.z);
 const regular=pairs.filter(p=>!separateCGM(p.b)), separate=pairs.filter(p=>separateCGM(p.b));
@@ -31,7 +31,7 @@ const diff=(p,k)=>p[k]?Number(p[k].value)-Number(p.b.value):'—';
 const tableFor=list=>'<table><thead><tr><th>시각</th><th>채혈</th><th>동시 CGM</th><th>차이</th><th>15분 후</th><th>차이</th></tr></thead><tbody>'+list.map(p=>'<tr><td>'+esc(p.b.date.slice(5)+' '+p.b.time)+'</td><td>'+esc(p.b.value)+'</td><td>'+esc(p.a?.value??'—')+'</td><td>'+diff(p,'a')+'</td><td>'+esc(p.z?.value??'—')+'</td><td>'+diff(p,'z')+'</td></tr>').join('')+'</tbody></table>';
 const bounded=allEvents().filter(e=>e.type==='CGM'&&separateCGM(e)&&(!sel.value||e.date===sel.value)&&e.extra?.qualifier==='<'&&Number.isFinite(Number(e.extra?.upperBound)));
 const boundedRows=bounded.map(e=>{const b=allEvents().find(b=>b.type==='혈당'&&b.date===e.date&&b.time===e.time);return '<tr><td>'+esc(e.date.slice(5)+' '+e.time)+'</td><td>'+esc(b?.value??'—')+'</td><td>'+esc(e.extra.upperBound+' 미만')+'</td><td>'+esc(b? (Number(e.extra.upperBound)-Number(b.value))+' 미만':'—')+'</td></tr>'}).join('');
-$('cgmCompare').innerHTML='<h3>일반 비교</h3>'+tableFor(regular)+(separate.length||bounded.length?'<h3>별도 관리 · 12/8 저녁 (18시 이후)</h3><p class="muted">센서 불일치 관찰 구간. 일반 통계에서 제외하며 원본 혈당 기록은 유지합니다.</p><p>동시 평균 상대 편차: '+avg('a',separate)+' · 15분 후: '+avg('z',separate)+'</p>'+tableFor(separate)+(boundedRows?'<p class="muted">측정 한계 미만: 정확한 수치가 아니므로 평균에서 제외</p><table><thead><tr><th>시각</th><th>채혈</th><th>CGM</th><th>차이</th></tr></thead><tbody>'+boundedRows+'</tbody></table>':''):'');
+$('cgmCompare').innerHTML='<h3>일반 비교</h3>'+tableFor(regular)+(separate.length||bounded.length?'<h3>별도 관리 · 12/8 저녁부터 이어진 센서 불일치</h3><p class="muted">센서 불일치 관찰 구간. 일반 통계에서 제외하며 원본 혈당 기록은 유지합니다.</p><p>동시 평균 상대 편차: '+avg('a',separate)+' · 15분 후: '+avg('z',separate)+'</p>'+tableFor(separate)+(boundedRows?'<p class="muted">측정 한계 미만: 정확한 수치가 아니므로 평균에서 제외</p><table><thead><tr><th>시각</th><th>채혈</th><th>CGM</th><th>차이</th></tr></thead><tbody>'+boundedRows+'</tbody></table>':''):'');
 $('cgmCount').textContent='('+cg.length+'건)';
 $('cgmRows').innerHTML='<table><thead><tr><th>날짜·시각</th><th>mg/dL</th><th>메모</th></tr></thead><tbody>'+cg.slice().reverse().map(e=>'<tr><td>'+esc(e.date+' '+e.time)+'</td><td>'+esc(e.value)+'</td><td>'+esc(e.note)+'</td></tr>').join('')+'</tbody></table>';
 if(!rows.length){plot.textContent='기록 없음';$('cgmAxis').innerHTML='';$('cgmTip').hidden=true;cgmSelection=null;cgmRenderedDate=null;cgmGraphSignature=null;return}
