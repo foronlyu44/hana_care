@@ -18,15 +18,20 @@ const ex=e=>{if(e.extra&&typeof e.extra==='object')return e.extra;try{return JSO
 const prevDay=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)};
 const dayOf=e=>{const x=ex(e);if(x.countsForDay)return x.countsForDay;return e.time&&e.time<'03:00'?prevDay(e.date):e.date};
 const short=f=>String(f||'').replace(/\(추정\)/g,'').replace(/로얄캐닌\s*/,'').replace(/와 닭고기&/,' ').replace(/^(시그니쳐7)\s*/,'$1 ').replace(/닭고기와 /,'닭고기 ').trim();
+const FLAV=[['참치와 닭고기&고지베리','참치 고지베리'],['닭고기와 고지베리','닭고기 고지베리'],['연꽃씨','가다랑어 연꽃씨'],['치아씨드','가다랑어 치아씨드'],['목이버섯','닭고기 목이버섯'],['크랜베리','참치 크랜베리'],['보리','닭고기 보리']];
+const flav=t=>{const f=FLAV.filter(([k])=>t.includes(k)).map(([,v])=>v);return [...new Set(f)].join(' + ')};
 const meals=allEvents().filter(e=>e.type==='식사'&&e.date).map(e=>{const x=ex(e),note=String(e.note||'');
- let food='',grams=null;
+ let food='',grams=null,dry=null;
  if(Array.isArray(x.items)&&x.items.length){food=x.items.map(i=>short(i.food)+' '+i.grams+'g').join(' + ');grams=x.items.reduce((a,i)=>a+Number(i.grams||0),0)}
- else{food=short(x.food);grams=x.grams!=null?Number(x.grams):null;
-  if(!food){const m=note.match(/(다이아베틱|시그니쳐7|와즈펫|보레알|퍼시캣|퓨어비타|아보덤|츄르|습식|건식)/);food=m?m[1]:''}
-  if(grams==null){const m=note.match(/(\d+(?:\.\d+)?)g\s*(?:추가\s*)?섭취/);if(m)grams=Number(m[1])}}
- const isDry=x.dryGrams!=null||/다이아베틱|건식/.test(food);
+ else{food=short(x.food);grams=x.grams!=null?Number(x.grams):null}
+ if(x.dryGrams!=null)dry=Number(x.dryGrams);
+ const dm=note.match(/다이아베틱[^.]*?(\d+(?:\.\d+)?)g\s*(?:추가\s*)?섭취/);if(dry==null&&dm)dry=Number(dm[1]);
+ if(!food){const brand=(note.match(/(다이아베틱|시그니쳐7|와즈펫|보레알|퍼시캣|퓨어비타|아보덤|츄르)/)||[])[1]||'';food=brand==='시그니쳐7'?('시그니쳐7 '+flav(note)).trim():brand;if(!food&&/습식/.test(note))food='습식'}
+ if(grams==null){const t=note.match(/총\s*(\d+(?:\.\d+)?)g/)||note.match(/(\d+(?:\.\d+)?)g\s*(?:추가\s*)?섭취/);if(t)grams=Number(t[1])}
+ const isDry=dry!=null||/^다이아베틱/.test(food);if(isDry&&dry!=null)grams=dry;
  const kcal=String(e.unit||'')==='kcal'&&e.value!==''&&e.value!=null&&Number.isFinite(Number(e.value))?Number(e.value):null;
- return {day:dayOf(e),t:e.time||'',p:e.time?'':(x.time_precision||'시각 미상'),kind:isDry?'건식':(food?'습식':'—'),food:food||note.slice(0,20),grams:isDry&&x.dryGrams!=null?Number(x.dryGrams):grams,kcal}});
+ const approx=x.time_precision&&!/reported|approx/.test(x.time_precision)?x.time_precision:((note.match(/(새벽|아침|낮|저녁|밤)/)||[])[1]||'시각 미상');
+ return {day:dayOf(e),t:e.time||'',p:e.time?'':approx,kind:isDry?'건식':(food?'습식':'—'),food:food||note.slice(0,20),grams,kcal}});
 const dates=[...new Set(meals.map(m=>m.day).concat(allEvents().filter(e=>e.type==='일일 합계'&&e.date).map(e=>e.date)))].sort().reverse(),old=sel.value;
 sel.innerHTML=dates.map(d=>'<option>'+esc(d)+'</option>').join('');sel.value=dates.includes(old)?old:(dates[0]||'');
 const ord=t=>t?(t<'03:00'?'2'+t:'1'+t):'0';
