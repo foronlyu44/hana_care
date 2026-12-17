@@ -34,7 +34,7 @@ const list=meals.filter(m=>m.day===sel.value).sort((a,b)=>ord(a.t).localeCompare
 const sum=(k,f)=>list.filter(f).reduce((a,m)=>a+(m[k]||0),0),kc=sum('kcal',m=>m.kcal!=null),dry=sum('grams',m=>m.kind==='건식'),wet=sum('grams',m=>m.kind==='습식'),fmt=v=>Math.round(v*10)/10;
 const unk=list.some(m=>m.kcal==null);
 const sumRec=allEvents().find(e=>e.type==='일일 합계'&&e.date===sel.value),sx=sumRec?ex(sumRec):null;
-const totK=sx?String(sumRec.value):(kc?'약 '+Math.round(kc):'—'),totD=sx&&sx.dryGrams!=null?sx.dryGrams:fmt(dry);
+const totK=sx?String(sx.kcalText||sumRec.value):(kc?'약 '+Math.round(kc):'—'),totD=sx&&sx.dryGrams!=null?sx.dryGrams:fmt(dry);
 $('mealRows').innerHTML=list.length||sx?'<div class="meal-sum"><span>총 <b>'+esc(totK)+'</b> kcal</span><span>건식 <b style="color:#8a5a2b">'+esc(totD)+'g</b></span><span>습식 <b>'+(sx&&!wet?'—':fmt(wet)+'g')+'</b></span></div>'+(sx?'<p class="muted" style="margin:4px 0 8px">합계는 일일 요약 기준'+(unk?' · 개별 식사 일부 미확인':'')+'</p>':(unk?'<p class="muted" style="margin:4px 0 8px">일부 식사는 양·열량 미확인</p>':''))+
  '<table><thead><tr><th>시각</th><th>종류</th><th>음식</th><th>양</th><th>kcal</th></tr></thead><tbody>'+list.map(m=>'<tr><td>'+(m.t?esc(m.t):'<span class="muted">'+esc(m.p)+'</span>')+'</td><td>'+(m.kind==='건식'?'<b style="color:#8a5a2b">건식</b>':esc(m.kind))+'</td><td>'+esc(m.food)+'</td><td>'+(m.grams!=null?esc(fmt(m.grams))+'g':'—')+'</td><td>'+(m.kcal!=null?esc(fmt(m.kcal)):'—')+'</td></tr>').join('')+
  '<tr><td colspan="3"><b>기록 합계</b></td><td><b>'+fmt(dry+wet)+'g</b></td><td><b>'+(kc?Math.round(kc):'—')+'</b></td></tr></tbody></table><p class="muted" style="margin-top:6px">하루 기준 03:00~다음 날 02:59</p>':'<p class="muted">이 날짜의 식사 기록이 없습니다.</p>'}
